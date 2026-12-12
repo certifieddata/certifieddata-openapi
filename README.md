@@ -1,5 +1,10 @@
 # certifieddata-openapi
 
+## Direction: agent acquisition and independent verification
+
+The API contract is an entry point for Agent Acquisition Optimization (AAO), the proposed practice of making capabilities discoverable, evaluable, callable and verifiable by agents. Keep operation schemas, auth, pricing where applicable, environment/mode, errors, retry semantics and verification pointers accurate and synchronized with deployed behavior. Do not advertise a paid method or capability that is disabled or unavailable. See [agent commerce SDK](https://github.com/certifieddata/certifieddata-agent-commerce-public) and [verifier](https://github.com/certifieddata/verify).
+
+
 Public **OpenAPI 3.1 specification** and **Postman collection** for the CertifiedData API. Use this as a drop-in for SDK codegen, tool integrations (Zapier, n8n, Retool), and auditor-friendly contract review.
 
 > CertifiedData is the certificate authority for AI artifacts — one Ed25519 signing root across Decision Ledger, Agent Commerce, and Dataset Generation. This spec covers the public and authenticated surfaces used by all three pillars.
