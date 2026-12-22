@@ -36,6 +36,7 @@ tags:
 paths:
   /.well-known/signing-keys.json:
     get:
+      operationId: getSigningKeys
       tags: [Verification]
       summary: Public signing key registry
       description: Ed25519 public keys used to sign certificates, decisions, and receipts. Shared across all three pillars.
@@ -49,8 +50,10 @@ paths:
 
   /api/verify/{certificateId}:
     get:
+      operationId: verifyCertificate
       tags: [Verification]
       summary: Verify a certificate by ID
+      description: Verify a certificate by ID and return its verification result.
       security: []
       parameters:
         - name: certificateId
@@ -67,6 +70,7 @@ paths:
 
   /api/decision-log/demo:
     post:
+      operationId: signDemoDecision
       tags: [Decision Ledger]
       summary: Sign a demo decision record (no auth)
       description: |
@@ -88,6 +92,7 @@ paths:
 
   /v1/decisions:
     post:
+      operationId: createDecision
       tags: [Decision Ledger]
       summary: Sign and persist a decision record
       description: |
@@ -108,8 +113,10 @@ paths:
 
   /api/decision-log/latest:
     get:
+      operationId: getLatestDecision
       tags: [Decision Ledger]
       summary: Most recent public decision record
+      description: Return the most recent public decision record.
       security: []
       responses:
         "200":
@@ -120,6 +127,7 @@ paths:
 
   /api/synth/public/generate:
     post:
+      operationId: generatePublicSyntheticDataset
       tags: [Dataset Generation]
       summary: Generate a certified synthetic dataset (no auth)
       description: |
@@ -146,6 +154,7 @@ paths:
 
   /api/manifest/certify:
     post:
+      operationId: certifyManifest
       tags: [Dataset Generation]
       summary: Certify artifacts from a manifest (authenticated)
       description: |
@@ -168,6 +177,7 @@ paths:
 
   /api/sandbox/ephemeral-key:
     post:
+      operationId: issueSandboxEphemeralKey
       tags: [Agent Commerce]
       summary: Issue an ephemeral sandbox API key (no auth)
       description: |
@@ -183,6 +193,7 @@ paths:
 
   /api/sandbox/transactions:
     post:
+      operationId: runSandboxTransaction
       tags: [Agent Commerce]
       summary: Run a sandbox transaction
       description: Returns a signed receipt describing the policy decision and outcome.
@@ -201,8 +212,10 @@ paths:
 
   /api/registry/{artifactId}:
     get:
+      operationId: getRegistryArtifact
       tags: [Registry]
       summary: Fetch an artifact registry record
+      description: Fetch an artifact registry record by ID.
       security: []
       parameters:
         - name: artifactId

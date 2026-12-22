@@ -1,0 +1,3 @@
+# Spectral ruleset for spec/openapi.yaml (Spectral 6.x requires an explicit ruleset).
+# Uses the built-in OpenAPI ruleset at recommended severity; CI fails on warnings (--fail-severity=warn).
+extends: [[spectral:oas, recommended]]
